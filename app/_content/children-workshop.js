@@ -396,8 +396,7 @@ pageData.styles.push(`
   /* 스크롤·화살표는 다른 회차와 같은 .group-row 를 그대로 씁니다 */
   .group-row.char-row { align-items: flex-start; gap: 18px; }
   /* 작업 결과물과 수업 풍경은 다른 회차의 작품 사진·수업 풍경처럼 한 덩어리 안에 둡니다 */
-  .result-section .strip-wrap { margin-bottom: -8px; }
-  @media (max-width: 560px) { .result-section .strip-wrap { margin-bottom: 18px; } }
+  .result-section .strip-wrap { margin-bottom: 18px; }
   .char-item { flex: 0 0 auto; margin: 0; text-align: center; }
   .char-item img { display: block; height: 150px; width: auto; margin: 0 auto; }
   .char-item figcaption { margin-top: 6px; font-size: 12px; opacity: 0.7; white-space: nowrap; }
