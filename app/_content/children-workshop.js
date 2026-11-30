@@ -52,9 +52,9 @@ const pageData = {
     overflow-y: hidden;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: 14px;
+    padding-bottom: 8px;
     scrollbar-width: thin;
-    scrollbar-color: rgba(42,31,22,0.34) rgba(42,31,22,0.09);
+    scrollbar-color: rgba(42,31,22,0.22) transparent;
   }
   .group-row > .group-photo {
     flex: 0 0 auto;
@@ -67,19 +67,16 @@ const pageData = {
   .group-row .group-photo img { max-width: none; object-fit: cover; }
   .group-row .group-video video { max-width: none; object-fit: contain; }
 
-  /* 손으로 잡아 끌 수 있도록 스크롤바를 넉넉하게. 브라우저가 기본으로
-     붙이는 잘디잔 화살표 버튼은 눌러도 찔끔찔끔 움직여서 없앱니다. */
-  .group-row::-webkit-scrollbar { height: 10px; }
+  /* PC에서도 휴대폰·탭바와 같은 실오라기 굵기(2px)의 스크롤바를 씁니다.
+     옮겨 보기는 양옆 화살표 버튼으로 합니다. 브라우저 기본 화살표 버튼은 없앱니다. */
+  .group-row::-webkit-scrollbar { height: 2px; }
   .group-row::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
-  .group-row::-webkit-scrollbar-track {
-    background: rgba(42,31,22,0.09);
-    border-radius: 5px;
-  }
+  .group-row::-webkit-scrollbar-track { background: transparent; }
   .group-row::-webkit-scrollbar-thumb {
-    background: rgba(42,31,22,0.34);
-    border-radius: 5px;
+    background: rgba(42,31,22,0.24);
+    border-radius: 2px;
   }
-  .group-row::-webkit-scrollbar-thumb:hover { background: rgba(42,31,22,0.5); }
+  .group-row::-webkit-scrollbar-thumb:hover { background: rgba(42,31,22,0.4); }
 
   /* 자바스크립트가 띠 양옆에 달아 주는 이동 버튼 */
   .strip-nav {
@@ -399,7 +396,8 @@ pageData.styles.push(`
   /* 스크롤·화살표는 다른 회차와 같은 .group-row 를 그대로 씁니다 */
   .group-row.char-row { align-items: flex-start; gap: 18px; }
   /* 작업 결과물과 수업 풍경은 다른 회차의 작품 사진·수업 풍경처럼 한 덩어리 안에 둡니다 */
-  .result-section .strip-wrap { margin-bottom: 12px; }
+  .result-section .strip-wrap { margin-bottom: -8px; }
+  @media (max-width: 560px) { .result-section .strip-wrap { margin-bottom: 18px; } }
   .char-item { flex: 0 0 auto; margin: 0; text-align: center; }
   .char-item img { display: block; height: 150px; width: auto; margin: 0 auto; }
   .char-item figcaption { margin-top: 6px; font-size: 12px; opacity: 0.7; white-space: nowrap; }
