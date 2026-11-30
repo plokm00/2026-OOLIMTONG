@@ -8,8 +8,7 @@ export const VENUE_MAP_CSS = `
   .xp-map .leaflet-control-attribution { font-size:9.5px; }
   /* 점·지도를 누르면 브라우저가 그리는 포커스 네모를 없앤다 */
   .xp-map .leaflet-container:focus, .xp-map .leaflet-interactive:focus { outline:none; }
-  /* 산·숲 같은 회색 면을 페이지 연회색(--xp-soft, 17인 목록의 대형 울림통 칸 바탕)으로 바꾸고 글자·길은 살린다 — 보정표는 venue-map.js 의 svg 필터 */
-  .xp-map .leaflet-tile-pane { filter:url(#xp-map-tone); }
+  .xp-map .leaflet-tile-pane { filter:grayscale(1) brightness(1.06) contrast(.88); opacity:.85; }
   /* 화면 배율이 2.5배처럼 정수가 아닌 휴대폰에서 타일 경계에 밝은 가로선이 생기던 것 — 투명 외곽선을 두면 경계가 다시 맞물린다 */
   .xp-map .leaflet-tile { outline:1px solid transparent; }
   .vm-tip { padding:2px 7px; border:0; border-radius:2px; box-shadow:0 1px 3px rgba(23,20,90,.18); color:var(--xp-navy); font-size:12px; font-weight:700; }
