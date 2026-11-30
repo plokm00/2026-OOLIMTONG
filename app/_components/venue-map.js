@@ -13,6 +13,19 @@ const COLORS = { navy: "#17145a", blue: "#1596d8", green: "#169a52" };
 
 const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+// 지도 색 보정표: 밝기 0~0.45(글자·길 테두리)는 조금 더 짙게, 0.72~0.92(산·숲·논밭의 회색 면)는 바탕색 bg로, 1(흰 길)은 흰색.
+function mapTone(bg) {
+  const pts = [[0, 0], [0.45, 0.38], [0.72, bg / 255], [0.92, bg / 255], [1, 1]];
+  return Array.from({ length: 41 }, (_, i) => {
+    const x = i / 40;
+    for (let k = 1; k < pts.length; k++) {
+      const [x0, y0] = pts[k - 1], [x1, y1] = pts[k];
+      if (x <= x1) return (y0 + ((y1 - y0) * (x - x0)) / (x1 - x0)).toFixed(3);
+    }
+    return "1";
+  }).join(" ");
+}
+
 function mapLinks(place) {
   const [lat, lon] = place.point;
   const kakao = `https://map.kakao.com/link/map/${encodeURIComponent(place.name)},${lat},${lon}`;
@@ -124,6 +137,18 @@ export default function VenueMap({ places, current, who, note = false }) {
   return (
     <figure className="xp-map">
       <div ref={box} className="xp-map-box" role="region" aria-label="울림통-변주 전시장소 지도. 점을 누르면 그 장소의 전시 정보가 뜹니다." />
+      {/* 지도 색 보정(venue-map-css.js 의 filter:url(#xp-map-tone)) — 흑백으로 바꾼 뒤 짙은 글자·길은 살리고,
+          산·숲 같은 회색 면은 페이지 연회색(#f3f5f8)으로, 흰 길은 흰색으로 둔다 */}
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
+        <filter id="xp-map-tone" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues={mapTone(243)} />
+            <feFuncG type="table" tableValues={mapTone(245)} />
+            <feFuncB type="table" tableValues={mapTone(248)} />
+          </feComponentTransfer>
+        </filter>
+      </svg>
       <figcaption>
         <span><i className="xp-map-key is-main" />본 전시</span>
         {hasHere ? <span><i className="xp-map-key is-here" />{who} 전시</span> : null}
