@@ -8,7 +8,10 @@ export const VENUE_MAP_CSS = `
   .xp-map .leaflet-control-attribution { font-size:9.5px; }
   /* 점·지도를 누르면 브라우저가 그리는 포커스 네모를 없앤다 */
   .xp-map .leaflet-container:focus, .xp-map .leaflet-interactive:focus { outline:none; }
-  .xp-map .leaflet-tile-pane { filter:grayscale(1) brightness(1.06) contrast(.88); opacity:.85; }
+  .xp-map .leaflet-tile-pane { filter:grayscale(1) contrast(.65) brightness(1.4); mix-blend-mode:multiply; }
+  /* 지도 바탕을 페이지 연회색(--xp-soft, 17인 목록의 대형 울림통 칸 바탕)으로 — 타일을 밝게 띄운 뒤
+     아래 깐 연회색 판과 곱하기로 겹쳐, 흰 땅은 연회색이 되고 산·숲은 그보다 조금 짙게 남아 지명이 읽힌다 */
+  .xp-map .leaflet-map-pane::before { content:""; position:absolute; inset:-20000px; z-index:100; background:var(--xp-soft); pointer-events:none; }
   /* 화면 배율이 2.5배처럼 정수가 아닌 휴대폰에서 타일 경계에 밝은 가로선이 생기던 것 — 투명 외곽선을 두면 경계가 다시 맞물린다 */
   .xp-map .leaflet-tile { outline:1px solid transparent; }
   .vm-tip { padding:2px 7px; border:0; border-radius:2px; box-shadow:0 1px 3px rgba(23,20,90,.18); color:var(--xp-navy); font-size:12px; font-weight:700; }
