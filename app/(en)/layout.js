@@ -1,5 +1,5 @@
-// 방문 통계: Vercel Web Analytics(쿠키·DB를 쓰지 않는다). 페이지별 방문 수는 Vercel 프로젝트 화면의 Analytics 탭에서 본다.
-import { Analytics } from "@vercel/analytics/next";
+// 방문 통계는 SiteAnalytics(Vercel Web Analytics)가 맡는다. 운영자 기기 제외는 /no-stats.
+import SiteAnalytics from "../_components/site-analytics";
 
 export const metadata = {
   title: "NINNIK KRAFT",
@@ -11,7 +11,7 @@ export default function EnglishLayout({ children }) {
     <html lang="en" data-sky="teal">
       <body>
         {children}
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
