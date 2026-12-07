@@ -1,13 +1,17 @@
 import { artistById } from "../../../_content/artist-notes";
+import { ALL_GUESTBOOK_ID } from "../../../_content/guestbook-ids";
 import { addGuestbook, deleteGuestbook, editGuestbook, GuestbookError, listGuestbook } from "../../../_lib/guestbook-store";
 
 export const runtime = "nodejs";
 
 const noStore = { "Cache-Control": "no-store" };
 
+// 작가 id 이거나, 17인 목록 페이지의 전체 방명록 id 일 때만 받는다.
+const known = (id) => id === ALL_GUESTBOOK_ID || Boolean(artistById(id));
+
 export async function GET(_request, context) {
   const { artistId } = await context.params;
-  if (!artistById(artistId)) return Response.json({ error: "not_found" }, { status: 404 });
+  if (!known(artistId)) return Response.json({ error: "not_found" }, { status: 404 });
   try {
     return Response.json({ entries: await listGuestbook(artistId) }, { headers: noStore });
   } catch {
@@ -17,7 +21,7 @@ export async function GET(_request, context) {
 
 export async function POST(request, context) {
   const { artistId } = await context.params;
-  if (!artistById(artistId)) return Response.json({ error: "not_found" }, { status: 404 });
+  if (!known(artistId)) return Response.json({ error: "not_found" }, { status: 404 });
 
   let input;
   try {
@@ -44,7 +48,7 @@ export async function POST(request, context) {
 // 자기 글 지우기 — 남길 때 받은 열쇠가 맞을 때만 지운다.
 export async function DELETE(request, context) {
   const { artistId } = await context.params;
-  if (!artistById(artistId)) return Response.json({ error: "not_found" }, { status: 404 });
+  if (!known(artistId)) return Response.json({ error: "not_found" }, { status: 404 });
   let input;
   try {
     input = await request.json();
@@ -66,7 +70,7 @@ export async function DELETE(request, context) {
 // 자기 글 고치기 — 지우기와 같은 열쇠로 확인한다.
 export async function PATCH(request, context) {
   const { artistId } = await context.params;
-  if (!artistById(artistId)) return Response.json({ error: "not_found" }, { status: 404 });
+  if (!known(artistId)) return Response.json({ error: "not_found" }, { status: 404 });
   let input;
   try {
     input = await request.json();

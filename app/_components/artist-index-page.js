@@ -3,7 +3,10 @@
 // 흰 바탕, 홍보물의 남색·파랑·연두, 제목·이름은 박물관체(국립박물관문화재단클래식).
 
 import { largeWorks, projectIntro } from "../_content/oolimtong-works";
+import { ALL_GUESTBOOK_ID } from "../_content/guestbook-ids";
 import { MAIN_SHOW, MAP_PLACES } from "../_content/venue-map-places";
+import ArtistGuestbook from "./artist-guestbook";
+import { GUESTBOOK_CSS } from "./artist-guestbook-css";
 import BigWorkPhotos from "./big-work-photos";
 import VisitGuide from "./visit-guide";
 import VenueMap from "./venue-map";
@@ -171,6 +174,10 @@ const CSS = `
   .xi-map h2 { margin:0 0 18px; font-family:'Museum Classic','Noto Sans KR',sans-serif; font-weight:700; color:var(--xp-blue); font-size:clamp(25px, 6.4vw, 36px); line-height:1.3; letter-spacing:-.01em; word-break:keep-all; }
   .xi-map .xp-map-box { height:380px; }
   @media (min-width:760px) { .xi-map { margin-top:88px; } .xi-map .xp-map-box { height:460px; } }
+  /* 방명록 — 작가 페이지와 같은 방명록(artist-guestbook.js), 제목만 이 페이지 제목 모양으로 */
+  .xi .xp-guest { margin-top:64px; }
+  .xi .xp-guest .xp-h2 { margin:0 0 6px; font-family:'Museum Classic','Noto Sans KR',sans-serif; font-weight:700; color:var(--xp-blue); font-size:clamp(25px, 6.4vw, 36px); line-height:1.3; letter-spacing:-.01em; }
+  @media (min-width:760px) { .xi .xp-guest { margin-top:88px; } }
   .xi-foot { margin-top:72px; color:var(--xp-dim); font-size:12px; line-height:1.9; }
   .xi-foot-links { display:flex; flex-wrap:wrap; gap:6px 18px; margin-bottom:14px; }
   .xi-foot a { color:var(--xp-blue); text-decoration:none; font-weight:700; }
@@ -203,7 +210,7 @@ export default function ArtistIndexPage({ artists }) {
   const byName = new Map(artists.map((artist) => [artist.name, artist]));
   return (
     <main className="xi">
-      <style>{CSS + VENUE_MAP_CSS}</style>
+      <style>{CSS + VENUE_MAP_CSS + GUESTBOOK_CSS}</style>
 
       <nav className="xi-top" aria-label="울림통-변주 2026">
         <a className="xi-brand" href="/artist" aria-label="시민작가 17인 목록 맨 위로">
@@ -299,6 +306,12 @@ export default function ArtistIndexPage({ artists }) {
         <h2 id="xi-map-title">한눈에 보는 전시 장소</h2>
         <VenueMap places={MAP_PLACES} note />
       </section>
+
+      <ArtistGuestbook
+        artistId={ALL_GUESTBOOK_ID}
+        sub={`시민작가 ${artists.length}인과 울림통-변주에 한마디 남겨 주세요.`}
+        textLabel="시민작가들에게 남기는 글"
+      />
 
       <footer className="xi-foot">
         <div className="xi-foot-links">

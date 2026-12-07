@@ -54,7 +54,8 @@ const tilt = (id) => {
   return Math.abs(h);
 };
 
-export default function ArtistGuestbook({ artistId, artistName }) {
+// sub·textLabel: 17인 목록 페이지처럼 한 작가가 아닌 곳에 달 때 안내 문구를 바꾼다.
+export default function ArtistGuestbook({ artistId, artistName, sub, textLabel }) {
   const box = useRef(null);
   const [entries, setEntries] = useState(null);
   const [loadError, setLoadError] = useState(false);
@@ -185,7 +186,7 @@ export default function ArtistGuestbook({ artistId, artistName }) {
   return (
     <section className="xp-block xp-guest" id="guestbook" aria-labelledby="xp-guest-title" ref={box}>
       <h2 className="xp-h2" id="xp-guest-title">방명록</h2>
-      <p className="og-sub">{artistName} 작가의 울림에 한마디 답해 주세요.</p>
+      <p className="og-sub">{sub ?? `${artistName} 작가의 울림에 한마디 답해 주세요.`}</p>
       <form className="og-card" onSubmit={submit}>
         <div className="og-line">
           <input
@@ -202,7 +203,7 @@ export default function ArtistGuestbook({ artistId, artistName }) {
             value={text}
             onChange={(e) => setText(e.target.value.slice(0, TEXT_MAX))}
             placeholder="한 줄 남기기"
-            aria-label={`${artistName} 작가에게 남기는 글`}
+            aria-label={textLabel ?? `${artistName} 작가에게 남기는 글`}
             maxLength={TEXT_MAX}
             enterKeyHint="send"
           />
