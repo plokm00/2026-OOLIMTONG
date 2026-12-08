@@ -14,7 +14,7 @@ export const archiveFilm = {
     { start: 51, title: "고리 팀, 코아", still: "/artist-media/archive-film/ch2.webp" },
     { start: 216, title: "네모 팀, 합주", still: "/artist-media/archive-film/ch3.webp" },
     { start: 507, title: "미로 팀, 나리움", still: "/artist-media/archive-film/ch4.webp" },
-    { start: 619, title: "11회차, 마감과 바비큐 파티", still: "/artist-media/archive-film/ch5.webp" },
+    { start: 619, title: "11회차 기록", still: "/artist-media/archive-film/ch5.webp" },
     { start: 731, title: "깜짝 공상 인터뷰", still: "/artist-media/archive-film/ch6.webp" },
   ],
 };

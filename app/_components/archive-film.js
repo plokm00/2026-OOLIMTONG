@@ -13,6 +13,10 @@ const CSS = `
   .xf-stage { position:relative; background:var(--xp-soft); }
   .xf-poster { position:relative; display:block; width:100%; margin:0; padding:0; border:0; background:none; font:inherit; color:inherit; text-align:left; cursor:pointer; }
   /* 영상과 같은 16:9로 — 단체 사진(1840×874)의 양옆을 조금씩 잘라 낸다 */
+  .xf-pic { position:relative; display:block; }
+  /* 합성 안내 — 사진 왼쪽 아래 구석에 작게 얹는다(재생하면 표지와 함께 가려진다) */
+  .xf-pic-note { position:absolute; left:0; bottom:0; padding:28px 14px 8px 10px; background:radial-gradient(130% 150% at 0% 100%, rgba(13,11,48,.78) 0%, rgba(13,11,48,.5) 45%, rgba(13,11,48,0) 78%); color:#fff; font-size:9.5px; line-height:1.4; letter-spacing:-.01em; text-shadow:0 1px 4px rgba(0,0,0,.5); word-break:keep-all; }
+  @media (min-width:560px) { .xf-pic-note { padding:40px 24px 3.4% 2.6%; font-size:11px; } }
   .xf-poster img { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; object-position:50% 50%; }
   .xf-poster:focus-visible { outline:3px solid var(--xp-blue); outline-offset:3px; }
   /* 제목 — 휴대폰에서는 사진 아래 남색 띠, 넓은 화면에서는 사진 오른쪽 아래(발치)에 얹는다 */
@@ -36,8 +40,6 @@ const CSS = `
   /* 재생하면 표지 크기 그대로 그 위에 플레이어를 얹는다 — 페이지가 늘었다 줄었다 하지 않는다 */
   .xf-frame { position:absolute; inset:0; z-index:1; background:#000; }
   .xf-frame iframe { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; }
-  .xf-note.is-off { visibility:hidden; }
-  .xf-note { margin:8px 0 0; color:var(--xp-dim); font-size:11.5px; line-height:1.6; word-break:keep-all; }
 
   /* 챕터 바로가기 */
   .xf-chapters { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px 8px; margin:18px 0 0; padding:0; list-style:none; }
@@ -145,7 +147,10 @@ export default function ArchiveFilm({ film }) {
           aria-hidden={src ? "true" : undefined}
           tabIndex={src ? -1 : undefined}
         >
-            <img src={film.poster} alt={film.posterAlt} width={film.posterWidth} height={film.posterHeight} />
+            <span className="xf-pic">
+              <img src={film.poster} alt={film.posterAlt} width={film.posterWidth} height={film.posterHeight} />
+              <span className="xf-pic-note">※ 촬영에 함께하지 못한 4인은 AI를 활용해 합성하였습니다.</span>
+            </span>
             <span className="xf-cap">
               <span className="xf-play" aria-hidden="true" />
               <span className="xf-titles">
@@ -158,7 +163,6 @@ export default function ArchiveFilm({ film }) {
             </span>
         </button>
       </div>
-      <p className={src ? "xf-note is-off" : "xf-note"}>촬영에 함께하지 못한 4인은 AI를 활용해 합성하였습니다.</p>
 
       <ol className="xf-chapters" aria-label="챕터 바로가기">
         {chapters.map((chapter, i) => (
