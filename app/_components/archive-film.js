@@ -12,7 +12,8 @@ const CSS = `
   .xf { margin:0 0 48px; }
   .xf-stage { position:relative; background:var(--xp-soft); }
   .xf-poster { position:relative; display:block; width:100%; margin:0; padding:0; border:0; background:none; font:inherit; color:inherit; text-align:left; cursor:pointer; }
-  .xf-poster img { display:block; width:100%; height:auto; }
+  /* 영상과 같은 16:9로 — 단체 사진(1840×874)의 양옆을 조금씩 잘라 낸다 */
+  .xf-poster img { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; object-position:50% 50%; }
   .xf-poster:focus-visible { outline:3px solid var(--xp-blue); outline-offset:3px; }
   /* 제목 — 휴대폰에서는 사진 아래 남색 띠, 넓은 화면에서는 사진 오른쪽 아래(발치)에 얹는다 */
   .xf-cap { display:flex; align-items:center; gap:12px; padding:12px 14px 13px; background:var(--xp-navy); color:#fff; }
@@ -32,7 +33,7 @@ const CSS = `
     .xf-play::after { margin:-9px 0 0 -5px; border-width:9px 0 9px 15px; }
   }
   @media (hover:hover) and (pointer:fine) { .xf-poster:hover .xf-play { background:rgba(255,255,255,.22); } }
-  /* 재생하면 표지 크기 그대로 그 위에 플레이어를 얹는다 — 페이지가 늘었다 줄었다 하지 않는다(남는 폭은 검은 여백) */
+  /* 재생하면 표지 크기 그대로 그 위에 플레이어를 얹는다 — 페이지가 늘었다 줄었다 하지 않는다 */
   .xf-frame { position:absolute; inset:0; z-index:1; background:#000; }
   .xf-frame iframe { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; }
   .xf-note.is-off { visibility:hidden; }
