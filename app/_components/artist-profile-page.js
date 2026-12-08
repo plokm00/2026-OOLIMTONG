@@ -2,6 +2,7 @@ import { worksOf } from "../_content/artist-notes";
 import ArtistBgmPlayer from "./artist-bgm-player";
 import ArtistGuestbook from "./artist-guestbook";
 import ArtistInstallGallery from "./artist-install-gallery";
+import EndedSwap from "./ended-swap";
 import VenueMap from "./venue-map";
 import { MAIN_SHOW, MAP_PLACES } from "../_content/venue-map-places";
 import { GUESTBOOK_CSS } from "./artist-guestbook-css";
@@ -75,6 +76,8 @@ const CSS = `
   .xp-venue-head.is-main { color:var(--xp-green); }
   .xp-place { margin:0; color:var(--xp-navy); font-size:16px; font-weight:700; line-height:1.6; }
   .xp-place small { margin-left:6px; color:var(--xp-dim); font-size:13px; font-weight:400; }
+  /* 끝난 전시 — 제목 옆에 작은 회색 '전시 종료' */
+  .xp-ended { display:inline-block; margin-left:8px; padding:2px 7px 1px; border-radius:3px; background:#eceef4; color:#6f7190; font-family:'Noto Sans KR', sans-serif; font-size:11.5px; font-weight:700; line-height:1.5; vertical-align:3px; }
   .xp-when { margin:2px 0 0; color:var(--xp-dim); font-size:14px; line-height:1.6; }
   .xp-tel { margin:3px 0 0; font-size:13px; }
   .xp-tel a { color:var(--xp-navy); font-weight:700; text-decoration:none; }
@@ -200,14 +203,20 @@ export default function ArtistProfilePage({ artist, note }) {
         <div className="xp-venues">
           {p.venue ? (
             <div>
-              <p className="xp-venue-head">{p.venue.label ?? artist.name} 모뉴먼트 전시</p>
+              <p className="xp-venue-head">
+                {p.venue.label ?? artist.name} 모뉴먼트 전시
+                <EndedSwap period={p.venue.period} ended={<span className="xp-ended">전시 종료</span>} />
+              </p>
               <p className="xp-place">{p.venue.name}{p.venue.address ? <small>{p.venue.address}</small> : null}</p>
               <p className="xp-when">{[p.venue.period, p.venue.hours].filter(Boolean).join(" · ")}</p>
               {p.venue.phone ? <p className="xp-tel"><a href={`tel:${p.venue.phone.replace(/[^0-9]/g, "")}`}>☎ {p.venue.phone}</a></p> : null}
             </div>
           ) : null}
           <div>
-            <p className="xp-venue-head is-main">{MAIN_SHOW.title}</p>
+            <p className="xp-venue-head is-main">
+              {MAIN_SHOW.title}
+              <EndedSwap period={MAIN_SHOW.period} ended={<span className="xp-ended">전시 종료</span>} />
+            </p>
             {MAIN_SHOW.places.map((place) => (
               <p className="xp-place" key={place.name}>{place.name}<small>{place.address}</small></p>
             ))}

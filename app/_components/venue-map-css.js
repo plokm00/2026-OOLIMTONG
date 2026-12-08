@@ -20,6 +20,7 @@ export const VENUE_MAP_CSS = `
   .vm-kind { color:var(--xp-blue); font-size:11.5px; font-weight:700; }
   .vm-kind.is-main { color:var(--xp-green); }
   .vm-name { margin-top:2px !important; color:var(--xp-navy); font-family:'Museum Classic','Noto Sans KR',sans-serif; font-size:18px; font-weight:700; line-height:1.3; }
+  .vm-ended { display:inline-block; margin-left:7px; padding:1px 6px 0; border-radius:3px; background:#eceef4; color:#6f7190; font-family:'Noto Sans KR', sans-serif; font-size:11px; font-weight:700; line-height:1.6; vertical-align:3px; }
   .vm-artists { margin:8px 0 0; padding:0; list-style:none; font-size:13.5px; line-height:1.7; }
   .vm-artists a { color:var(--xp-navy); font-weight:700; text-decoration:none; border-bottom:1px solid #c9d6ee; }
   .vm-artists span { color:var(--xp-dim); }

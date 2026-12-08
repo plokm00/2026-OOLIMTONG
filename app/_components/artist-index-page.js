@@ -10,6 +10,7 @@ import ArchiveFilm from "./archive-film";
 import ArtistGuestbook from "./artist-guestbook";
 import { GUESTBOOK_CSS } from "./artist-guestbook-css";
 import BigWorkPhotos from "./big-work-photos";
+import EndedSwap from "./ended-swap";
 import VisitGuide from "./visit-guide";
 import VenueMap from "./venue-map";
 import { VENUE_MAP_CSS } from "./venue-map-css";
@@ -60,6 +61,9 @@ const CSS = `
   .xi-venue::before { content:""; position:absolute; left:1px; top:.45em; width:7px; height:7px; border-radius:50% 50% 50% 0; background:var(--xp-green); transform:rotate(-45deg); }
   .xi-venue { white-space:nowrap; letter-spacing:-.02em; }
   @media (max-width:559px) { .xi-venue { font-size:12px; } .xi-venue span::before { margin:0 5px 0 6px; } }
+  /* 끝난 전시 — 기간 자리에 '전시 종료', 핀도 회색으로 */
+  .xi-venue .xi-ended { color:#8d8fa6; font-weight:700; }
+  .xi-venue:has(.xi-ended)::before { background:#b9bbcb; }
   .xi-venue span::before { content:""; display:inline-block; width:1px; height:.8em; margin:0 6px 0 7px; background:#c3c6d6; vertical-align:-.05em; }
   .xi-card:focus-visible { outline:2px solid var(--xp-blue); outline-offset:4px; }
   @media (hover:hover) and (pointer:fine) {
@@ -288,7 +292,9 @@ export default function ArtistIndexPage({ artists }) {
               {artist.profile?.venue?.name ? (
                 <p className="xi-venue">
                   {artist.profile.venue.name}
-                  {venueNote(artist.profile.venue) ? <span>{venueNote(artist.profile.venue)}</span> : null}
+                  <EndedSwap period={artist.profile.venue.period} ended={<span className="xi-ended">전시 종료</span>}>
+                    {venueNote(artist.profile.venue) ? <span>{venueNote(artist.profile.venue)}</span> : null}
+                  </EndedSwap>
                 </p>
               ) : null}
             </a>

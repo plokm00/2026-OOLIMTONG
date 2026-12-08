@@ -8,8 +8,9 @@
 
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
+import { isEnded } from "./exhibition-period";
 
-const COLORS = { navy: "#17145a", blue: "#1596d8", green: "#169a52" };
+const COLORS = { navy: "#17145a", blue: "#1596d8", green: "#169a52", gray: "#a3a5b8" };
 
 const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -28,11 +29,12 @@ function popupHtml(place) {
   const head = place.main
     ? `<p class="vm-kind is-main">김아영 외 17인의 시민작가 본 전시</p>`
     : `<p class="vm-kind">모뉴먼트 전시</p>`;
+  const ended = isEnded(place.period) ? `<span class="vm-ended">전시 종료</span>` : "";
   const artists = (place.artists ?? [])
     .map((a) => `<li><a href="/artist/${encodeURIComponent(a.name)}">${esc(a.name)}</a> <span>〈${esc(a.work)}〉</span></li>`)
     .join("");
   const when = [place.period, place.hours].filter(Boolean).join(" · ");
-  return `<div class="vm-pop">${head}<p class="vm-name">${esc(place.name)}</p>${artists ? `<ul class="vm-artists">${artists}</ul>` : ""}${when ? `<p class="vm-when">${esc(when)}</p>` : ""}${place.address ? `<p class="vm-addr">${esc(place.address)}</p>` : ""}${place.phone ? `<p class="vm-tel"><a href="tel:${place.phone.replace(/[^0-9]/g, "")}">☎ ${place.main ? "김아영 작가에게 전화하기" : esc(place.phone)}</a></p>` : ""}${place.address ? mapLinks(place) : ""}</div>`;
+  return `<div class="vm-pop">${head}<p class="vm-name">${esc(place.name)}${ended}</p>${artists ? `<ul class="vm-artists">${artists}</ul>` : ""}${when ? `<p class="vm-when">${esc(when)}</p>` : ""}${place.address ? `<p class="vm-addr">${esc(place.address)}</p>` : ""}${place.phone ? `<p class="vm-tel"><a href="tel:${place.phone.replace(/[^0-9]/g, "")}">☎ ${place.main ? "김아영 작가에게 전화하기" : esc(place.phone)}</a></p>` : ""}${place.address ? mapLinks(place) : ""}</div>`;
   // 주소 없는 곳(작가 개인 공간)은 동네 수준 점이라 길찾기 링크를 달지 않는다.
 }
 
@@ -85,11 +87,13 @@ export default function VenueMap({ places, current, who, note = false }) {
       }
       const markers = places.map((place) => {
         const here = (place.key ?? place.name) === current;
+        // 끝난 전시장소는 회색 점으로(지금 작가의 장소는 파란색 그대로)
+        const ended = isEnded(place.period);
         const marker = L.circleMarker(place.point, {
           radius: place.main || here ? 9 : 6.5,
           color: "#fff",
           weight: 2.5,
-          fillColor: place.main ? COLORS.green : here ? COLORS.blue : COLORS.navy,
+          fillColor: place.main ? (ended ? COLORS.gray : COLORS.green) : here ? COLORS.blue : ended ? COLORS.gray : COLORS.navy,
           fillOpacity: place.main || here ? 1 : 0.7,
         })
           .bindPopup(popupHtml(place), { maxWidth: 260, autoPanPaddingTopLeft: [52, 16], autoPanPaddingBottomRight: [16, 16] })
