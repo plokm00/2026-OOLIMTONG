@@ -42,16 +42,16 @@ const CSS = `
   .xf-chapters { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px 8px; margin:18px 0 0; padding:0; list-style:none; }
   .xf-ch { display:block; width:100%; margin:0; padding:0; border:0; background:none; font:inherit; color:inherit; text-align:left; cursor:pointer; }
   .xf-ch img { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; background:var(--xp-soft); border-bottom:3px solid transparent; transition:border-color .2s ease, opacity .2s ease; }
-  .xf-ch-time { display:block; margin-top:6px; color:var(--xp-blue); font-size:11.5px; font-weight:700; font-variant-numeric:tabular-nums; }
-  .xf-ch-title { display:block; margin-top:2px; color:var(--xp-text); font-size:12.5px; line-height:1.4; word-break:keep-all; }
+  /* 시각과 구간 설명을 한 줄로 — 설명은 사진 아래 'AI 합성' 안내 문구와 같은 모양 */
+  .xf-ch-meta { display:block; margin-top:6px; color:var(--xp-dim); font-size:11.5px; line-height:1.6; word-break:keep-all; }
+  .xf-ch-time { margin-right:5px; color:var(--xp-blue); font-weight:700; font-variant-numeric:tabular-nums; }
   .xf-ch[aria-current="true"] img { border-bottom-color:var(--xp-blue); }
-  .xf-ch[aria-current="true"] .xf-ch-title { color:var(--xp-navy); font-weight:700; }
+  .xf-ch[aria-current="true"] .xf-ch-title { color:var(--xp-navy); }
   .xf-ch:focus-visible { outline:2px solid var(--xp-blue); outline-offset:3px; }
   @media (hover:hover) and (pointer:fine) { .xf-ch:hover img { opacity:.82; } .xf-ch:hover .xf-ch-title { color:var(--xp-blue); } }
   @media (min-width:760px) {
     .xf { margin-bottom:64px; }
     .xf-chapters { grid-template-columns:repeat(6, minmax(0,1fr)); gap:10px; margin-top:20px; }
-    .xf-ch-title { font-size:13px; }
   }
 `;
 
@@ -164,8 +164,10 @@ export default function ArchiveFilm({ film }) {
           <li key={chapter.start}>
             <button type="button" className="xf-ch" onClick={() => play(i)} aria-current={active === i ? "true" : undefined}>
               <img src={chapter.still} alt="" width="480" height="270" loading="lazy" />
-              <span className="xf-ch-time">{clock(chapter.start)}</span>
-              <span className="xf-ch-title">{chapter.title}</span>
+              <span className="xf-ch-meta">
+                <span className="xf-ch-time">{clock(chapter.start)}</span>
+                <span className="xf-ch-title">{chapter.title}</span>
+              </span>
             </button>
           </li>
         ))}
