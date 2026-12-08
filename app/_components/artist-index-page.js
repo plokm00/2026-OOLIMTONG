@@ -3,8 +3,10 @@
 // 흰 바탕, 홍보물의 남색·파랑·연두, 제목·이름은 박물관체(국립박물관문화재단클래식).
 
 import { largeWorks, projectIntro } from "../_content/oolimtong-works";
+import { archiveFilm } from "../_content/archive-film";
 import { ALL_GUESTBOOK_ID } from "../_content/guestbook-ids";
 import { MAIN_SHOW, MAP_PLACES } from "../_content/venue-map-places";
+import ArchiveFilm from "./archive-film";
 import ArtistGuestbook from "./artist-guestbook";
 import { GUESTBOOK_CSS } from "./artist-guestbook-css";
 import BigWorkPhotos from "./big-work-photos";
@@ -46,10 +48,6 @@ const CSS = `
   .xi-show a { color:var(--xp-blue); font-weight:700; text-decoration:none; white-space:nowrap; }
   .xi-lead { margin:24px 0 0; color:var(--xp-navy); font-size:18px; line-height:1.7; word-break:keep-all; }
 
-  /* 단체 사진 — 머리글과 17인 목록 사이 */
-  .xi-group { margin:0 0 48px; }
-  .xi-group img { display:block; width:100%; height:auto; background:var(--xp-soft); }
-  .xi-group figcaption { margin-top:8px; color:var(--xp-dim); font-size:11.5px; line-height:1.6; word-break:keep-all; }
   .xi-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:26px 14px; margin:0; padding:0; list-style:none; }
   .xi-card { display:block; color:inherit; text-decoration:none; }
   .xi-photo { aspect-ratio:4/5; overflow:hidden; background:var(--xp-soft); }
@@ -185,7 +183,6 @@ const CSS = `
 
   @media (min-width:560px) { .xi-grid { grid-template-columns:repeat(3, minmax(0,1fr)); } }
   @media (min-width:760px) {
-    .xi-group { margin-bottom:64px; }
     .xi { padding-top:26px; }
     .xi-head { padding:64px 0 64px; }
     .xi-lead { margin-top:30px; }
@@ -223,10 +220,7 @@ export default function ArtistIndexPage({ artists }) {
         <p className="xi-lead">세 팀이 함께 지은 대형 울림통 세 기,<br />저마다의 뜻을 담은 열일곱 개의 모뉴먼트.</p>
       </header>
 
-      <figure className="xi-group">
-        <img src="/artist-media/group-photo.webp" alt="대형 울림통 앞에 모인 시민작가와 가족들" width="1840" height="874" />
-        <figcaption>촬영에 함께하지 못한 4인은 AI를 활용해 합성하였습니다.</figcaption>
-      </figure>
+      <ArchiveFilm film={archiveFilm} />
 
       <section className="xi-intro" aria-labelledby="xi-intro-title">
         <h2 id="xi-intro-title">{projectIntro.title}</h2>
