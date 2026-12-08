@@ -32,8 +32,10 @@ const CSS = `
     .xf-play::after { margin:-9px 0 0 -5px; border-width:9px 0 9px 15px; }
   }
   @media (hover:hover) and (pointer:fine) { .xf-poster:hover .xf-play { background:rgba(255,255,255,.22); } }
-  .xf-frame { position:relative; aspect-ratio:16 / 9; background:#000; }
+  /* 재생하면 표지 크기 그대로 그 위에 플레이어를 얹는다 — 페이지가 늘었다 줄었다 하지 않는다(남는 폭은 검은 여백) */
+  .xf-frame { position:absolute; inset:0; z-index:1; background:#000; }
   .xf-frame iframe { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; }
+  .xf-note.is-off { visibility:hidden; }
   .xf-note { margin:8px 0 0; color:var(--xp-dim); font-size:11.5px; line-height:1.6; word-break:keep-all; }
 
   /* 챕터 바로가기 */
@@ -133,8 +135,15 @@ export default function ArchiveFilm({ film }) {
               allowFullScreen
             />
           </div>
-        ) : (
-          <button type="button" className="xf-poster" onClick={() => play(0)} aria-label={`${film.title} 영상 재생`}>
+        ) : null}
+        <button
+          type="button"
+          className="xf-poster"
+          onClick={() => play(0)}
+          aria-label={`${film.title} 영상 재생`}
+          aria-hidden={src ? "true" : undefined}
+          tabIndex={src ? -1 : undefined}
+        >
             <img src={film.poster} alt={film.posterAlt} width={film.posterWidth} height={film.posterHeight} />
             <span className="xf-cap">
               <span className="xf-play" aria-hidden="true" />
@@ -146,10 +155,9 @@ export default function ArchiveFilm({ film }) {
                 <span className="xf-en">{film.titleEn}</span>
               </span>
             </span>
-          </button>
-        )}
+        </button>
       </div>
-      {src ? null : <p className="xf-note">촬영에 함께하지 못한 4인은 AI를 활용해 합성하였습니다.</p>}
+      <p className={src ? "xf-note is-off" : "xf-note"}>촬영에 함께하지 못한 4인은 AI를 활용해 합성하였습니다.</p>
 
       <ol className="xf-chapters" aria-label="챕터 바로가기">
         {chapters.map((chapter, i) => (
