@@ -76,8 +76,8 @@ const CSS = `
   .xp-venue-head.is-main { color:var(--xp-green); }
   .xp-place { margin:0; color:var(--xp-navy); font-size:16px; font-weight:700; line-height:1.6; }
   .xp-place small { margin-left:6px; color:var(--xp-dim); font-size:13px; font-weight:400; }
-  /* 끝난 전시 — 제목 옆에 작은 회색 '전시 종료' */
-  .xp-ended { display:inline-block; margin-left:8px; padding:2px 7px 1px; border-radius:3px; background:#eceef4; color:#6f7190; font-family:'Noto Sans KR', sans-serif; font-size:11.5px; font-weight:700; line-height:1.5; vertical-align:3px; }
+  /* 끝난 전시 — 제목 옆에 작은 붉은 '전시 종료' */
+  .xp-ended { display:inline-block; margin-left:8px; padding:2px 7px 1px; border-radius:3px; background:#d63a2f; color:#fff; font-family:'Noto Sans KR', sans-serif; font-size:11.5px; font-weight:700; line-height:1.5; vertical-align:3px; }
   .xp-when { margin:2px 0 0; color:var(--xp-dim); font-size:14px; line-height:1.6; }
   .xp-tel { margin:3px 0 0; font-size:13px; }
   .xp-tel a { color:var(--xp-navy); font-weight:700; text-decoration:none; }

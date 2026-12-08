@@ -62,7 +62,7 @@ const CSS = `
   .xi-venue { white-space:nowrap; letter-spacing:-.02em; }
   @media (max-width:559px) { .xi-venue { font-size:12px; } .xi-venue span::before { margin:0 5px 0 6px; } }
   /* 끝난 전시 — 기간 자리에 '전시 종료', 핀도 회색으로 */
-  .xi-venue .xi-ended { color:#8d8fa6; font-weight:700; }
+  .xi-venue .xi-ended { color:#d63a2f; }
   .xi-venue:has(.xi-ended)::before { background:#b9bbcb; }
   .xi-venue span::before { content:""; display:inline-block; width:1px; height:.8em; margin:0 6px 0 7px; background:#c3c6d6; vertical-align:-.05em; }
   .xi-card:focus-visible { outline:2px solid var(--xp-blue); outline-offset:4px; }
