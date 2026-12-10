@@ -46,7 +46,9 @@ const CSS = `
   .xf-ch { display:block; width:100%; margin:0; padding:0; border:0; background:none; font:inherit; color:inherit; text-align:left; cursor:pointer; }
   .xf-ch img { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; background:var(--xp-soft); border-bottom:3px solid transparent; transition:border-color .2s ease, opacity .2s ease; }
   /* 시각과 구간 설명을 한 줄로 — 설명은 사진 아래 'AI 합성' 안내 문구와 같은 모양 */
-  .xf-ch-meta { display:block; margin-top:6px; color:var(--xp-dim); font-size:11.5px; line-height:1.6; word-break:keep-all; }
+  .xf-ch-meta { display:block; margin-top:5px; color:var(--xp-dim); font-size:9.5px; line-height:1.5; word-break:keep-all; }
+  /* 휴대폰에서는 사진 안 합성 안내와 같은 크기(9.5px), 넓은 화면에서는 11.5px */
+  @media (min-width:560px) { .xf-ch-meta { margin-top:6px; font-size:11.5px; line-height:1.6; } }
   .xf-ch-time { margin-right:5px; color:var(--xp-blue); font-weight:700; font-variant-numeric:tabular-nums; }
   .xf-ch[aria-current="true"] img { border-bottom-color:var(--xp-blue); }
   .xf-ch[aria-current="true"] .xf-ch-title { color:var(--xp-navy); }
