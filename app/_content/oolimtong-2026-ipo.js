@@ -110,4 +110,290 @@ pageData.body = pageData.body.replace(
       <div class="cover-meta">`,
 );
 
+// ── 단계별 현장 기록 슬라이드 ──
+// 사진이 없는 단계는 img 태그 없이 빈 칸으로 둡니다. 사진이 생기면 해당 단계 items에 추가하세요.
+// 파일은 public/ipo-record/ 에 {단계}_{번호}.webp(긴 변 1600) + _thumb.webp(160x120)로 넣습니다.
+const IPO_RECORD_VERSION = "1";
+const ipoRecordPhoto = (name, alt) => ({
+  src: `/ipo-record/${name}.webp?v=${IPO_RECORD_VERSION}`,
+  thumb: `/ipo-record/${name}_thumb.webp?v=${IPO_RECORD_VERSION}`,
+  alt,
+});
+
+const ipoFieldRecords = {
+  session01: { caption: "", items: [] },
+  session02: { caption: "", items: [] },
+  session03: { caption: "", items: [] },
+  session04: { caption: "", items: [] },
+  session05: {
+    caption: "잔디광장에 설치된 울림통 세 기 · 2026.09.08",
+    items: Array.from({ length: 12 }, (_, index) =>
+      ipoRecordPhoto(
+        `s5_${String(index + 1).padStart(2, "0")}`,
+        `잔디광장에 설치된 울림통 ${index + 1}`,
+      ),
+    ),
+  },
+};
+
+function renderIpoFieldRecord(id) {
+  const record = ipoFieldRecords[id];
+  const label = `<p class="fr-label">현장 기록</p>`;
+
+  if (!record.items.length) {
+    return `<div class="field-record">
+          ${label}
+          <div class="fr-empty is-empty" aria-label="현장 사진 없음"></div>
+        </div>`;
+  }
+
+  const total = record.items.length;
+  const slides = record.items
+    .map(
+      (item, index) => `<figure class="fr-slide" data-index="${index}"><img src="${item.src}" alt="${item.alt}" loading="lazy" decoding="async"></figure>`,
+    )
+    .join("");
+  const thumbs = record.items
+    .map(
+      (item, index) => `<button type="button" class="fr-thumb${index === 0 ? " is-active" : ""}" data-index="${index}" aria-label="${index + 1}번 사진 보기"><img src="${item.thumb}" alt="" loading="lazy" decoding="async"></button>`,
+    )
+    .join("");
+
+  return `<div class="field-record" data-field-record>
+          ${label}
+          <div class="fr-stage">
+            <div class="fr-track" tabindex="0" aria-label="현장 사진 ${total}장">${slides}</div>
+            <button type="button" class="fr-nav fr-prev" aria-label="이전 사진">&#8249;</button>
+            <button type="button" class="fr-nav fr-next" aria-label="다음 사진">&#8250;</button>
+            <span class="fr-count"><b>1</b> / ${total}</span>
+          </div>
+          ${record.caption ? `<p class="fr-caption">${record.caption}</p>` : ""}
+          <div class="fr-thumbs">${thumbs}</div>
+        </div>`;
+}
+
+function insertIpoRecord(anchor, build) {
+  if (!pageData.body.includes(anchor)) {
+    throw new Error(`이포중 현장 기록 위치를 찾지 못했습니다: ${anchor.slice(0, 60)}`);
+  }
+  pageData.body = pageData.body.replace(anchor, build(anchor));
+}
+
+// 1단계: 참고 영상 아래
+insertIpoRecord(
+  `<p class="media-caption">2025 울림통 작업 현장감</p>
+        </div>`,
+  (anchor) => `${anchor}
+        ${renderIpoFieldRecord("session01")}`,
+);
+
+// 2단계: 2024 참고 사진 위
+insertIpoRecord(
+  `<p style="font-size:14px; font-weight:600; color:var(--text-dim); letter-spacing:0.06em; margin-bottom:12px; text-transform:uppercase;">2024 나만의 울림통 만들기</p>`,
+  (anchor) => `${renderIpoFieldRecord("session02")}
+        ${anchor.replace("margin-bottom:12px;", "margin:28px 0 12px;")}`,
+);
+
+// 3단계: '타래 만들기 사진' 자리
+insertIpoRecord(
+  `<div class="media-placeholder" style="height:200px; margin-top:28px; border-radius:4px;">
+          <span class="ph-icon">📷</span>
+          <span class="ph-label">타래 만들기 사진</span>
+        </div>`,
+  () => renderIpoFieldRecord("session03"),
+);
+
+// 4단계: 작업 포인트 아래, 역할의 종류 위
+insertIpoRecord(
+  `<div style="margin-top:28px; background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:20px 24px;">
+          <p style="font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px;">역할의 종류</p>`,
+  (anchor) => `${renderIpoFieldRecord("session04")}
+        ${anchor}`,
+);
+
+// 5단계: 오른쪽 칸
+insertIpoRecord(
+  `<li><span class="step-num">5</span><span>아카이빙 자료 정리</span></li>
+        </ul>
+      </div>`,
+  (anchor) => `${anchor}
+
+      <div>
+        ${renderIpoFieldRecord("session05").replace('class="field-record"', 'class="field-record is-first"')}
+      </div>`,
+);
+
+pageData.styles.push(`
+  .activity-content > * { min-width: 0; }
+  .field-record { margin-top: 28px; min-width: 0; }
+  .field-record.is-first { margin-top: 0; }
+  .fr-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+  .fr-empty {
+    aspect-ratio: 3 / 2;
+    border: 2px dashed var(--line);
+    border-radius: 4px;
+    background: var(--bg3);
+  }
+  .fr-stage {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #1e2a21;
+  }
+  .fr-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    outline: none;
+  }
+  .fr-track::-webkit-scrollbar { display: none; }
+  .fr-slide {
+    flex: 0 0 100%;
+    aspect-ratio: 3 / 2;
+    scroll-snap-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fr-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .fr-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(20, 31, 22, 0.55);
+    color: #edf0ec;
+    font-size: 26px;
+    line-height: 1;
+    padding-bottom: 3px;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+  }
+  .fr-nav:hover { background: rgba(20, 31, 22, 0.85); }
+  .fr-nav[disabled] { opacity: 0; pointer-events: none; }
+  .fr-prev { left: 10px; }
+  .fr-next { right: 10px; }
+  .fr-count {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 2px 9px;
+    border-radius: 10px;
+    background: rgba(20, 31, 22, 0.6);
+    color: #edf0ec;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .fr-count b { font-weight: 600; }
+  .fr-caption {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .fr-thumbs {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .fr-thumb {
+    flex: 0 0 auto;
+    width: 64px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--bg3);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+  .fr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fr-thumb:hover { opacity: 0.9; }
+  .fr-thumb.is-active { opacity: 1; border-color: var(--accent); }
+  @media (max-width: 600px) {
+    .fr-nav { width: 32px; height: 32px; font-size: 22px; }
+    .fr-thumb { width: 52px; height: 39px; }
+  }
+`);
+
+pageData.scripts.push({
+  attributes: {},
+  content: `
+  (function () {
+    document.querySelectorAll('[data-field-record]').forEach(function (root) {
+      if (root.dataset.ready) return;
+      root.dataset.ready = '1';
+      var track = root.querySelector('.fr-track');
+      var slides = root.querySelectorAll('.fr-slide');
+      var thumbs = root.querySelectorAll('.fr-thumb');
+      var prev = root.querySelector('.fr-prev');
+      var next = root.querySelector('.fr-next');
+      var count = root.querySelector('.fr-count b');
+      var current = 0;
+
+      function setActive(index) {
+        current = index;
+        count.textContent = index + 1;
+        prev.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        thumbs.forEach(function (thumb, i) {
+          thumb.classList.toggle('is-active', i === index);
+        });
+        var active = thumbs[index];
+        var row = active.parentNode;
+        var left = active.offsetLeft - row.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+        row.scrollTo({ left: left, behavior: 'smooth' });
+      }
+
+      function go(index) {
+        index = Math.max(0, Math.min(slides.length - 1, index));
+        track.scrollTo({ left: index * track.clientWidth });
+        setActive(index);
+      }
+
+      prev.addEventListener('click', function () { go(current - 1); });
+      next.addEventListener('click', function () { go(current + 1); });
+      thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () { go(Number(thumb.dataset.index)); });
+      });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+      });
+
+      var timer;
+      track.addEventListener('scroll', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          var index = Math.round(track.scrollLeft / track.clientWidth);
+          if (index !== current) setActive(index);
+        }, 80);
+      }, { passive: true });
+
+      setActive(0);
+    });
+  })();
+`,
+});
+
 export default pageData;
